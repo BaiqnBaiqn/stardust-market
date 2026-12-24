@@ -1,0 +1,14 @@
+node_modules/
+.env
+.env.*
+!.env.example
+contracts/out/
+contracts/cache/
+contracts/broadcast/
+dist/
+.next/
+.superpowers/
+*.log
+*.tsbuildinfo
+next-env.d.ts
+cache/

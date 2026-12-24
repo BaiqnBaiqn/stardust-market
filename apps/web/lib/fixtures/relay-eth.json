@@ -1,0 +1,163 @@
+{
+ "requestId": "0x1798068292f1dd2fa3becec6d04e3363f281f89ab291072eadbcf3d7458aa80e",
+ "steps": [
+  {
+   "id": "deposit",
+   "kind": "transaction",
+   "items": [
+    {
+     "data": {
+      "from": "0xdbaAa496F2a6B63Fc5759aB6AF9aAE81f432F483",
+      "to": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+      "data": "0x49290c1c000000000000000000000000dbaaa496f2a6b63fc5759ab6af9aae81f432f4836dc89fdf6ac51a47e9293137a292954c343ffd1ff893fc5e8e5929ffd031f8a5",
+      "value": "10000000000000000",
+      "chainId": 1
+     }
+    }
+   ]
+  }
+ ],
+ "fees": {
+  "gas": {
+   "currency": {
+    "chainId": 1,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "decimals": 18
+   },
+   "amount": "3981813036608",
+   "amountUsd": "0.006062",
+   "minimumAmount": "3981813036608"
+  },
+  "relayer": {
+   "currency": {
+    "chainId": 1,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "decimals": 18
+   },
+   "amount": "24541968605144",
+   "amountUsd": "0.037365",
+   "minimumAmount": "24541968605144"
+  },
+  "relayerGas": {
+   "currency": {
+    "chainId": 1,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "decimals": 18
+   },
+   "amount": "406804668807",
+   "amountUsd": "0.000619",
+   "minimumAmount": "406804668807"
+  },
+  "relayerService": {
+   "currency": {
+    "chainId": 1,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "decimals": 18
+   },
+   "amount": "24135163936337",
+   "amountUsd": "0.036745",
+   "minimumAmount": "24135163936337"
+  },
+  "app": {
+   "currency": {
+    "chainId": 1,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "decimals": 18
+   },
+   "amount": "10000000000000",
+   "amountUsd": "0.015225",
+   "minimumAmount": "10000000000000"
+  },
+  "subsidized": {
+   "currency": {
+    "chainId": 1,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "decimals": 18
+   },
+   "amount": "0",
+   "amountUsd": "0",
+   "minimumAmount": "0"
+  }
+ },
+ "details": {
+  "timeEstimate": 1,
+  "currencyOut": {
+   "currency": {
+    "chainId": 8453,
+    "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "symbol": "USDC",
+    "decimals": 6
+   },
+   "amount": "15155940",
+   "amountUsd": "15.153015",
+   "minimumAmount": "15080160"
+  }
+ },
+ "protocol": {
+  "v2": {
+   "orderId": "0x6dc89fdf6ac51a47e9293137a292954c343ffd1ff893fc5e8e5929ffd031f8a5",
+   "hubType": "onchain",
+   "orderData": {
+    "version": "v1",
+    "solverChainId": "base",
+    "solver": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+    "salt": "0x8912749d91e1e9f8990152c6aecdb59a363c88747ddd8ce1355c19ecdb756c3e",
+    "inputs": [
+     {
+      "payment": {
+       "chainId": "ethereum",
+       "currency": "0x0000000000000000000000000000000000000000",
+       "amount": "10000000000000000",
+       "weight": "1"
+      },
+      "refunds": [
+       {
+        "chainId": "ethereum",
+        "recipient": "0xdbaAa496F2a6B63Fc5759aB6AF9aAE81f432F483",
+        "currency": "0x0000000000000000000000000000000000000000",
+        "minimumAmount": "0",
+        "deadline": 1798673092,
+        "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+       },
+       {
+        "chainId": "base",
+        "recipient": "0xdbaAa496F2a6B63Fc5759aB6AF9aAE81f432F483",
+        "currency": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "minimumAmount": "0",
+        "deadline": 1798673092,
+        "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+       }
+      ]
+     }
+    ],
+    "output": {
+     "chainId": "base",
+     "payments": [
+      {
+       "recipient": "0xdbaAa496F2a6B63Fc5759aB6AF9aAE81f432F483",
+       "currency": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+       "minimumAmount": "15080160",
+       "expectedAmount": "15155940"
+      }
+     ],
+     "calls": [],
+     "deadline": 1798673092,
+     "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+    },
+    "fees": []
+   },
+   "paymentDetails": {
+    "chainId": "ethereum",
+    "depository": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+    "currency": "0x0000000000000000000000000000000000000000",
+    "amount": "10000000000000000"
+   }
+  }
+ }
+}

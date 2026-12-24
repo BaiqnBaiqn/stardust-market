@@ -1,0 +1,178 @@
+{
+ "requestId": "0x1798068292d8254436fe8486d4ce97723d8fceb162fe0032161f9c503bf2f164",
+ "steps": [
+  {
+   "id": "approve",
+   "kind": "transaction",
+   "items": [
+    {
+     "data": {
+      "from": "0xdbaAa496F2a6B63Fc5759aB6AF9aAE81f432F483",
+      "to": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+      "data": "0x095ea7b30000000000000000000000004cd00e387622c35bddb9b4c962c136462338bc310000000000000000000000000000000000000000000000000000000001312d00",
+      "value": "0",
+      "chainId": 42161
+     }
+    }
+   ]
+  },
+  {
+   "id": "deposit",
+   "kind": "transaction",
+   "items": [
+    {
+     "data": {
+      "from": "0xdbaAa496F2a6B63Fc5759aB6AF9aAE81f432F483",
+      "to": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+      "data": "0xe8017952000000000000000000000000dbaaa496f2a6b63fc5759ab6af9aae81f432f483000000000000000000000000fd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb90000000000000000000000000000000000000000000000000000000001312d0098d7e73bff5d89360b33332ddd50f7e87b28fc65c485ec1c34bd8aac538b740c",
+      "value": "0",
+      "chainId": 42161
+     }
+    }
+   ]
+  }
+ ],
+ "fees": {
+  "gas": {
+   "currency": {
+    "chainId": 42161,
+    "address": "0x0000000000000000000000000000000000000000",
+    "symbol": "ETH",
+    "decimals": 18
+   },
+   "amount": "1775532000000",
+   "amountUsd": "0.002703",
+   "minimumAmount": "1775532000000"
+  },
+  "relayer": {
+   "currency": {
+    "chainId": 42161,
+    "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+    "symbol": "USDT",
+    "decimals": 6
+   },
+   "amount": "24550",
+   "amountUsd": "0.024521",
+   "minimumAmount": "24550"
+  },
+  "relayerGas": {
+   "currency": {
+    "chainId": 42161,
+    "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+    "symbol": "USDT",
+    "decimals": 6
+   },
+   "amount": "630",
+   "amountUsd": "0.000629",
+   "minimumAmount": "630"
+  },
+  "relayerService": {
+   "currency": {
+    "chainId": 42161,
+    "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+    "symbol": "USDT",
+    "decimals": 6
+   },
+   "amount": "23920",
+   "amountUsd": "0.023892",
+   "minimumAmount": "23920"
+  },
+  "app": {
+   "currency": {
+    "chainId": 42161,
+    "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+    "symbol": "USDT",
+    "decimals": 6
+   },
+   "amount": "20000",
+   "amountUsd": "0.019976",
+   "minimumAmount": "20000"
+  },
+  "subsidized": {
+   "currency": {
+    "chainId": 42161,
+    "address": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+    "symbol": "USDT",
+    "decimals": 6
+   },
+   "amount": "0",
+   "amountUsd": "0",
+   "minimumAmount": "0"
+  }
+ },
+ "details": {
+  "timeEstimate": 1,
+  "currencyOut": {
+   "currency": {
+    "chainId": 8453,
+    "address": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+    "symbol": "USDC",
+    "decimals": 6
+   },
+   "amount": "19933608",
+   "amountUsd": "19.929860",
+   "minimumAmount": "19833940"
+  }
+ },
+ "protocol": {
+  "v2": {
+   "orderId": "0x98d7e73bff5d89360b33332ddd50f7e87b28fc65c485ec1c34bd8aac538b740c",
+   "hubType": "onchain",
+   "orderData": {
+    "version": "v1",
+    "solverChainId": "base",
+    "solver": "0xf70da97812cb96acdf810712aa562db8dfa3dbef",
+    "salt": "0x18534f7becf7485131ff9abb9bd3d1c9b62d585a4370076274e5d758b82c3456",
+    "inputs": [
+     {
+      "payment": {
+       "chainId": "arbitrum",
+       "currency": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+       "amount": "20000000",
+       "weight": "1"
+      },
+      "refunds": [
+       {
+        "chainId": "arbitrum",
+        "recipient": "0xdbaAa496F2a6B63Fc5759aB6AF9aAE81f432F483",
+        "currency": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+        "minimumAmount": "0",
+        "deadline": 1798673092,
+        "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+       },
+       {
+        "chainId": "base",
+        "recipient": "0xdbaAa496F2a6B63Fc5759aB6AF9aAE81f432F483",
+        "currency": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+        "minimumAmount": "0",
+        "deadline": 1798673092,
+        "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+       }
+      ]
+     }
+    ],
+    "output": {
+     "chainId": "base",
+     "payments": [
+      {
+       "recipient": "0xdbaAa496F2a6B63Fc5759aB6AF9aAE81f432F483",
+       "currency": "0x833589fcd6edb6e08f4c7c32d4f71b54bda02913",
+       "minimumAmount": "19833940",
+       "expectedAmount": "19933608"
+      }
+     ],
+     "calls": [],
+     "deadline": 1798673092,
+     "extraData": "0x0000000000000000000000000729e2a4716d9f7dd17858d5d504426d228697f7"
+    },
+    "fees": []
+   },
+   "paymentDetails": {
+    "chainId": "arbitrum",
+    "depository": "0x4cd00e387622c35bddb9b4c962c136462338bc31",
+    "currency": "0xfd086bc7cd5c481dcc9c85ebe478a1c0b69fcbb9",
+    "amount": "20000000"
+   }
+  }
+ }
+}

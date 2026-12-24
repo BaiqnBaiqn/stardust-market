@@ -1,0 +1,10 @@
+node_modules
+.next
+reports
+research_notes
+contracts/out
+contracts/cache
+cache
+.env
+.env.*
+!.env.example

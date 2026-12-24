@@ -1,0 +1,9 @@
+{
+  "name": "@sm/contracts",
+  "private": true,
+  "version": "0.0.0",
+  "devDependencies": {
+    "@openzeppelin/contracts": "5.1.0",
+    "forge-std": "github:foundry-rs/forge-std#v1.9.4"
+  }
+}
