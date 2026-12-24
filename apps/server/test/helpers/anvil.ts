@@ -1,7 +1,6 @@
 import { execFileSync, spawn, type ChildProcess } from 'node:child_process';
 import { existsSync, readFileSync } from 'node:fs';
 import { createServer as createHttpServer } from 'node:http';
-import { createServer } from 'node:net';
 import { fileURLToPath } from 'node:url';
 import {
   createPublicClient,
@@ -42,13 +41,38 @@ function artifact(name: string): { abi: any; bytecode: Hex } {
   return { abi: json.abi, bytecode: json.bytecode.object };
 }
 
-function freePort(): Promise<number> {
+/**
+ * Starts anvil on a port it picks itself and resolves with that port once it is listening.
+ * Asking the system for a free port first and handing it to anvil leaves a gap in which another
+ * test file can be given the same one; its anvil then fails to start and the two files share a
+ * chain.
+ */
+function startAnvil(): Promise<{ proc: ChildProcess; port: number }> {
   return new Promise((resolve, reject) => {
-    const srv = createServer();
-    srv.on('error', reject);
-    srv.listen(0, () => {
-      const { port } = srv.address() as { port: number };
-      srv.close(() => resolve(port));
+    const proc = spawn('anvil', ['--port', '0'], { stdio: ['ignore', 'pipe', 'ignore'] });
+    let out = '';
+    const timer = setTimeout(() => {
+      proc.kill();
+      reject(new Error('anvil did not start within 30 seconds'));
+    }, 30_000);
+    proc.once('error', (err) => {
+      clearTimeout(timer);
+      reject(err);
+    });
+    proc.once('exit', (code) => {
+      clearTimeout(timer);
+      reject(new Error(`anvil exited before it was listening (code ${code})`));
+    });
+    proc.stdout!.on('data', (chunk: Buffer) => {
+      // Keeps being read after start-up, so anvil never blocks on a full pipe.
+      if (out === null) return;
+      out += chunk.toString();
+      const listening = /Listening on [^:\s]+:(\d+)/.exec(out);
+      if (!listening) return;
+      out = null as unknown as string;
+      clearTimeout(timer);
+      proc.removeAllListeners('exit');
+      resolve({ proc, port: Number(listening[1]) });
     });
   });
 }
@@ -79,8 +103,7 @@ export interface Chain {
 
 /** Starts a private anvil node with MockUSDC and StardustVault deployed. */
 export async function startChain(): Promise<Chain> {
-  const port = await freePort();
-  const proc: ChildProcess = spawn('anvil', ['--port', String(port), '--silent'], { stdio: 'ignore' });
+  const { proc, port } = await startAnvil();
   const rpcUrl = `http://127.0.0.1:${port}`;
   const transport = http(rpcUrl);
   // No caching of the block number. viem otherwise hands back a number up to `pollingInterval`

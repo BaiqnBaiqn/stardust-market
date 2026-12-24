@@ -54,3 +54,19 @@ export function timeLeft(until: Date, now: Date): { over: boolean; days: number;
   const s = Math.floor(ms / 1000);
   return { over: false, days: Math.floor(s / 86_400), hours: Math.floor((s % 86_400) / 3600), minutes: Math.floor((s % 3600) / 60), seconds: s % 60 };
 }
+
+/** The stretch before the game stops sends in which there is little time to get Stardust back out. */
+export const LATE_WINDOW_MS = 6 * 3_600_000;
+
+/**
+ * Whether Stardust brought in now is close enough to the end to need a warning, and how long is
+ * left. Null before that stretch, once trading has stopped, or when the times are not known.
+ */
+export function lateDeposit(market: { tradingStopsAt: string | null; finalAt: string | null } | null, now: Date): { stop: Date; final: Date; minutesToStop: number } | null {
+  if (!market?.tradingStopsAt || !market.finalAt) return null;
+  const stop = new Date(market.tradingStopsAt);
+  const final = new Date(market.finalAt);
+  const t = now.getTime();
+  if (!(stop.getTime() > t) || t < final.getTime() - LATE_WINDOW_MS) return null;
+  return { stop, final, minutesToStop: Math.floor((stop.getTime() - t) / 60_000) };
+}

@@ -33,12 +33,24 @@ export interface DepositIntent {
   expiresAt: Date;
 }
 
-/** Reserves a tagged amount for `address` to send to the hub within the next 30 minutes. */
-export async function createIntent(db: Db, address: string, requestedMsd: bigint, now: Date): Promise<DepositIntent> {
+/** With less than this left before trading stops, a new deposit could not arrive and be sold in time. */
+export const DEPOSIT_CUTOFF_MS = 2 * 60_000;
+
+/**
+ * Reserves a tagged amount for `address` to send to the hub within the next 30 minutes, or until
+ * `tradingStopsAt` if that is sooner. Trading can stop only a short while before the game stops
+ * sends, so an amount still valid after the stop could bring in Stardust there is no time left
+ * to send back.
+ */
+export async function createIntent(db: Db, address: string, requestedMsd: bigint, now: Date, tradingStopsAt?: Date): Promise<DepositIntent> {
   if (requestedMsd < MIN_DEPOSIT_MSD) {
     throw new DepositError(`Deposit must be at least ${formatStardust(MIN_DEPOSIT_MSD)} Stardust`);
   }
-  const expiresAt = new Date(now.getTime() + INTENT_TTL_S * 1000);
+  if (tradingStopsAt && tradingStopsAt.getTime() - now.getTime() < DEPOSIT_CUTOFF_MS) {
+    throw new DepositError('Deposits have closed: trading is about to stop.');
+  }
+  const ttlEnd = now.getTime() + INTENT_TTL_S * 1000;
+  const expiresAt = new Date(tradingStopsAt ? Math.min(ttlEnd, tradingStopsAt.getTime()) : ttlEnd);
   // Choosing a tag reads every live intent and then inserts one. Two requests doing that at
   // once could each pick an amount the other has just claimed, so they take turns.
   return db.tx(async (tx) => {

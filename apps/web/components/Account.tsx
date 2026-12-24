@@ -8,7 +8,7 @@ import { api, type DepositIntent, type Market, type Me } from '@/lib/api';
 import { depositUsdc, readWalletUsdc, withdrawUsdcFast } from '@/lib/actions';
 import { errorText, sd, usd } from '@/lib/format';
 import { useNow } from '@/lib/hooks';
-import { timeLeft } from '@/lib/preview';
+import { lateDeposit, timeLeft } from '@/lib/preview';
 import { CopyField, Dialog } from './Dialog';
 import { useEntry } from './Header';
 import { SwapDialog } from './Swap';
@@ -94,6 +94,10 @@ function DepositDialog({ market, me, onClose }: { market: Market; me: Me; onClos
   const deposits = useQuery({ queryKey: ['deposits'], queryFn: api.deposits, refetchInterval: 5_000, enabled: !!intent });
   const status = deposits.data?.deposits.find((d) => d.id === intent?.id)?.status;
   const msd = parse(parseStardust, amount);
+  // Close to the end there may be no time to send Stardust back, so the depositor is told and must agree.
+  const late = lateDeposit(market, now);
+  const [agreed, setAgreed] = useState(false);
+  const utc = (d: Date) => `${d.toUTCString().slice(17, 22)} UTC`;
 
   const create = async () => {
     if (msd === null) return;
@@ -133,7 +137,23 @@ function DepositDialog({ market, me, onClose }: { market: Market; me: Me; onClos
         </div>
         {msd !== null && msd < MIN_DEPOSIT_MSD && <p className="hint">The smallest deposit is 2 Stardust.</p>}
         <p className="hint">Stardust that came from Gas cannot be sent in the game, so it cannot be deposited.</p>
-        <button type="button" className="primary wide" disabled={busy || msd === null || msd < MIN_DEPOSIT_MSD} onClick={create}>
+        {late && (
+          <div className="warn late" role="alert">
+            <p>
+              <strong>The game stops all sends at {utc(late.final)}.</strong> Trading here stops at {utc(late.stop)},{' '}
+              {late.minutesToStop >= 60 ? `${Math.floor(late.minutesToStop / 60)}h ${late.minutesToStop % 60}m` : `${late.minutesToStop} minutes`} from now.
+            </p>
+            <p>
+              Stardust you deposit now is at your own risk. Selling it for USDC or withdrawing it before trading stops is your responsibility. We send back what is
+              left, but cannot promise it arrives in time. Stardust still here when the game stops sends is lost.
+            </p>
+            <label className="toggle">
+              <input type="checkbox" checked={agreed} onChange={(e) => setAgreed(e.target.checked)} />
+              <span>I understand. Getting my Stardust out in time is up to me.</span>
+            </label>
+          </div>
+        )}
+        <button type="button" className="primary wide" disabled={busy || msd === null || msd < MIN_DEPOSIT_MSD || (late !== null && !agreed)} onClick={create}>
           {busy ? 'Reserving' : 'Get the amount to send'}
         </button>
         {error && <p className="error" role="alert">{error}</p>}

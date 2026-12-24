@@ -92,6 +92,21 @@ describe('createIntent', () => {
     await expect(createIntent(db, ALICE, 1_999n, T0)).rejects.toThrow(/at least 2 Stardust/i);
   });
 
+  it('never issues an amount that outlives trading', async () => {
+    // Twenty minutes of trading left: the amount is good for twenty minutes, not thirty.
+    const stop = at(20);
+    const intent = await createIntent(db, ALICE, 250_000n, T0, stop);
+    expect(intent.expiresAt).toEqual(stop);
+    // Plenty of time left: the usual thirty minutes.
+    expect((await createIntent(db, BOB, 350_000n, T0, at(600))).expiresAt).toEqual(at(30));
+  });
+
+  it('issues no amount in the last two minutes of trading, or after it', async () => {
+    await expect(createIntent(db, ALICE, 250_000n, T0, at(1))).rejects.toThrow(/Deposits have closed/);
+    await expect(createIntent(db, ALICE, 250_000n, T0, at(-5))).rejects.toThrow(/Deposits have closed/);
+    await expect(createIntent(db, ALICE, 250_000n, T0, at(3))).resolves.toBeTruthy();
+  });
+
   it('limits how many deposits one user can have open', async () => {
     for (let i = 0; i < 5; i++) await createIntent(db, ALICE, 250_000n, T0);
     await expect(createIntent(db, ALICE, 250_000n, T0)).rejects.toThrow(/open deposits/i);

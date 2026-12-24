@@ -665,6 +665,13 @@ button.pill {
   font-size: var(--text-small);
 }
 
+/* The warning on a deposit made close to the end: body size, so it is not read as fine print. */
+.warn.late {
+  display: grid;
+  gap: var(--gap-tight);
+  font-size: var(--text-body);
+}
+
 .notice {
   display: grid;
   gap: var(--gap-row);

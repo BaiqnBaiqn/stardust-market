@@ -14,14 +14,14 @@ Stardust is a balance inside the game, not a token, so it cannot be held by a co
 
 - Sellers send Stardust to a game account the market runs (the hub). The server credits it, matches orders, and sends Stardust on to buyers in the game.
 - Buyers put USDC in an escrow contract on Base. The contract pays a seller only against a bid the buyer signed, for no more than the buyer agreed.
-- The game stops all Stardust sends at a deadline. The market stops trading before it and sends every balance back.
+- The game stops all Stardust sends at a deadline. The market stops trading 30 minutes before it and sends back what is left, as far as that time allows.
 
 ## What you are trusting
 
 - Stardust you deposit is held in a game account we control. The game's team can freeze or change it.
 - The USDC contract has not been audited.
 - The server confirms that Stardust was delivered. You are trusting it to do that honestly.
-- Stardust expires. Trading stops before the game's send deadline.
+- Stardust expires. Trading stops shortly before the game stops sends. Selling or withdrawing your Stardust before then is your responsibility; Stardust still here when sends stop is lost.
 
 USDC is the part you do not have to trust us with. The contract lets you take your USDC out alone: request it, wait 30 minutes, complete it. See `requestWithdraw` and `executeWithdraw` in the contract, or https://stardustmarket.xyz/withdraw.
 

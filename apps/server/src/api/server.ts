@@ -386,7 +386,7 @@ export async function buildServer(deps: ServerDeps): Promise<FastifyInstance> {
     const body = z.object({ msd: intString }).parse(req.body);
     if (engine.isClosed) throw new HttpError(503, 'CLOSED', 'Deposits have closed');
     await requireEligible(who);
-    const intent = await createIntent(db, who, BigInt(body.msd), now());
+    const intent = await createIntent(db, who, BigInt(body.msd), now(), market.snapshot?.tradingStopsAt);
     return { id: intent.id, tagMsd: intent.tagMsd.toString(), hubAddress: game.address, expiresAt: intent.expiresAt.toISOString() };
   });
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { previewBuy, previewSell, quoteBuy, quoteSell, timeLeft } from './preview';
+import { lateDeposit, previewBuy, previewSell, quoteBuy, quoteSell, timeLeft } from './preview';
 
 describe('previewBuy', () => {
   it('shows what a buyer pays and receives after the Stardust fee', () => {
@@ -58,5 +58,22 @@ describe('timeLeft', () => {
   it('is over at and after the stop', () => {
     expect(timeLeft(stop, stop).over).toBe(true);
     expect(timeLeft(stop, new Date('2026-12-28T00:00:00Z'))).toEqual({ over: true, days: 0, hours: 0, minutes: 0, seconds: 0 });
+  });
+});
+
+describe('lateDeposit', () => {
+  const market = { tradingStopsAt: '2026-12-27T15:30:00.000Z', finalAt: '2026-12-27T16:00:00.000Z' };
+  it('says nothing until six hours before the game stops sends', () => {
+    expect(lateDeposit(market, new Date('2026-12-27T09:59:59.000Z'))).toBeNull();
+    expect(lateDeposit(market, new Date('2026-12-24T12:00:00.000Z'))).toBeNull();
+  });
+  it('warns from then until trading stops, with the time left', () => {
+    expect(lateDeposit(market, new Date('2026-12-27T10:00:00.000Z'))?.minutesToStop).toBe(330);
+    expect(lateDeposit(market, new Date('2026-12-27T15:29:30.000Z'))).toMatchObject({ minutesToStop: 0, stop: new Date(market.tradingStopsAt), final: new Date(market.finalAt) });
+  });
+  it('says nothing once trading has stopped, or when the times are unknown', () => {
+    expect(lateDeposit(market, new Date('2026-12-27T15:30:00.000Z'))).toBeNull();
+    expect(lateDeposit({ tradingStopsAt: null, finalAt: null }, new Date())).toBeNull();
+    expect(lateDeposit(null, new Date())).toBeNull();
   });
 });
