@@ -83,7 +83,10 @@ export async function startChain(): Promise<Chain> {
   const proc: ChildProcess = spawn('anvil', ['--port', String(port), '--silent'], { stdio: 'ignore' });
   const rpcUrl = `http://127.0.0.1:${port}`;
   const transport = http(rpcUrl);
-  const publicClient = createPublicClient({ chain: foundry, transport, pollingInterval: 50 }) as PublicClient;
+  // No caching of the block number. viem otherwise hands back a number up to `pollingInterval`
+  // old, and a test that starts its mirror from "the current block" then starts a block or two
+  // early and replays the end of the test before it.
+  const publicClient = createPublicClient({ chain: foundry, transport, pollingInterval: 50, cacheTime: 0 }) as PublicClient;
 
   for (let i = 0; ; i++) {
     try {

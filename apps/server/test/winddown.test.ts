@@ -69,6 +69,16 @@ describe('checkWindDown', () => {
     expect(await queuedSends()).toHaveLength(2);
   });
 
+  it('still closes and returns balances while trading is halted', async () => {
+    const { halt } = await import('../src/halts');
+    await halt(db, 'something needs a person');
+    expect(await run(new Date(STOP.getTime() + 1))).toBe('closing');
+    expect(engine.isClosed).toBe(true);
+    expect(await queuedSends()).toHaveLength(2);
+    // The queue is worked through whatever the halt.
+    expect((await processNextSend(db, game, new Date(STOP.getTime() + 2))).outcome).toBe('sent');
+  });
+
   it('does nothing before the trading stop', async () => {
     await engine.placeAsk({ address: ALICE, msd: 1_000_000n, priceMicro: 30_000n }, new Date(STOP.getTime() - 60_000));
     expect(await run(new Date(STOP.getTime() - 1))).toBe('open');
