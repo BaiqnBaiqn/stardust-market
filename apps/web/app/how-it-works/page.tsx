@@ -120,6 +120,10 @@ export default function HowItWorks() {
           Fees: 0.5% of the Stardust from the buyer and 0.5% of the USDC from the seller.
           {SWAP_FEE && ` Swaps to USDC: ${SWAP_FEE.bps / 100}%.`}
         </p>
+        <p>
+          Check it yourself: <a href="https://github.com/BaiqnBaiqn/stardust-market">the code</a> and{' '}
+          <a href="https://basescan.org/address/0xee8FeCcEc3fd720397bbdBF5241Cb38Ab2811696">the contract</a>.
+        </p>
       </footer>
     </div>
   );

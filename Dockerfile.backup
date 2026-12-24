@@ -1,0 +1,9 @@
+# Dumps the database to the backups bucket, then exits. Railway runs it on a schedule.
+# The Postgres tools must be at least as new as the database they dump (18).
+FROM postgres:18-alpine
+RUN apk add --no-cache aws-cli
+COPY ops/backup/backup.sh /backup.sh
+RUN chmod +x /backup.sh
+ENV AWS_DEFAULT_REGION=auto
+ENTRYPOINT []
+CMD ["/backup.sh"]
