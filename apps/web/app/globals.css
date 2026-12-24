@@ -922,6 +922,31 @@ td.bid {
   color: var(--text-muted);
 }
 
+/* Where to check the market: the claim and the address, then the three links beneath. */
+.verify {
+  display: grid;
+  gap: var(--gap-row);
+}
+
+.verify-text {
+  display: grid;
+  gap: var(--gap-tight);
+  min-width: 0;
+}
+
+.verify-address {
+  color: var(--text-muted);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+  overflow-wrap: anywhere;
+}
+
+.verify-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: var(--gap-tight);
+}
+
 .foot {
   font-size: var(--text-small);
   color: var(--text-muted);

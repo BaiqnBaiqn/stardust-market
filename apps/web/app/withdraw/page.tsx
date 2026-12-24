@@ -5,6 +5,7 @@
  * the contract: the balance, the pending request and both steps. Nothing on this page calls
  * /api, so it keeps working when the market is down, and nothing the market says can disable it.
  */
+import { Verify } from '@/components/Verify';
 import Link from 'next/link';
 import { useState } from 'react';
 import { useQuery } from '@tanstack/react-query';
@@ -181,6 +182,7 @@ export default function Withdraw() {
             </>
           )}
         </section>
+        <Verify />
       </main>
     </div>
   );

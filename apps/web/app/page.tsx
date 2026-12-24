@@ -7,6 +7,7 @@ import { Header } from '@/components/Header';
 import { OrderBook } from '@/components/OrderBook';
 import { OrderForm } from '@/components/OrderForm';
 import { RiskNotice } from '@/components/RiskNotice';
+import { Verify } from '@/components/Verify';
 import { TimeBand } from '@/components/TimeBand';
 import { useMarket, useMe, useNow } from '@/lib/hooks';
 import { vaultProblem } from '@/lib/vault';
@@ -64,6 +65,7 @@ export default function Page() {
         />
         <Activity me={me.data} />
       </main>
+      <Verify />
       <footer className="foot">
         <p>
           Fees: 0.5% of the Stardust from the buyer and 0.5% of the USDC from the seller. Sellers are paid straight to their wallet on Base.
